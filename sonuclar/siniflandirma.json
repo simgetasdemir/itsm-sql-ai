@@ -1,0 +1,7 @@
+{
+  "cumle_sayisi": 150,
+  "kural_dogruluk": 0.633,
+  "kural_makro_f1": 0.658,
+  "model_dogruluk": 0.74,
+  "model_makro_f1": 0.737
+}
