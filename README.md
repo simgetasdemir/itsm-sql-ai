@@ -8,6 +8,8 @@ Bir BT destek ekibinin üç sorusunu yanıtlayan küçük, uçtan uca bir örnek
 
 > Veri tamamen sentetiktir; gerçek kişi, şirket ya da destek kaydı içermez. Tedarikçi farkları ve iki tekrarlayan sorun veriye bilerek yerleştirildi. Kod Claude ile birlikte geliştirildi.
 
+**Canlı site:** https://simgetasdemir.github.io/itsm-sql-ai/
+
 ## Çalıştırma
 
 ```bash
@@ -16,6 +18,7 @@ python uret.py                                      # itsm.db oluşturur
 python rapor.py                                     # SQL raporları
 python -m ai.siniflandir                            # modeli ölçer
 python -m ai.siniflandir "vpn'e bağlanamıyorum"     # tek kayıt sınıflandırır
+python site_verisi.py                               # docs/ altındaki sitenin verisini yeniler
 python -m pytest
 ```
 

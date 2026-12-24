@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ITSM kayıt analizi</title>
+<meta name="claude:search" content="BT destek kayıtlarını SQL ve yapay zeka ile analiz eden örnek projenin tanıtım sayfası. Ziyaretçi Türkçe bir destek talebi yazar, model hangi ekibe gideceğini tahmin eder; altında haftalık grafikler, tedarikçi karşılaştırması ve SQL sorguları sonuçlarıyla yer alır. Koyu yeşil ve beyaz portfolyo sayfası, canlı demo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a17);--ink:light-dark(#10231f,#e9f2ee);--soft:light-dark(#4b605a,#a9bdb6);--line:light-dark(#d5dfdb,#29413b);--bar:light-dark(#00705f,#3fae98);--hot:light-dark(#d9452f,#ff7f6b);--deep:#00463c;--lime:#e6f5c8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px}
+p{margin:12px 0;max-width:66ch}.soft{color:var(--soft)}small{font-size:14px}
+pre,.scroll{overflow-x:auto}button,input{font:inherit}:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--deep);color:#fff}.hero a{color:var(--lime)}
+.demo{background:#fff;color:#10231f;border-radius:14px;padding:clamp(18px,3vw,30px)}
+.demo label{font-weight:600}.demo input{width:100%;height:52px;margin:8px 0 12px;padding:0 14px;border:2px solid #00463c;border-radius:8px;font-size:17px;background:#fff;color:#10231f}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:6px 14px;border:1px solid #9db5ae;border-radius:22px;background:#fff;color:#10231f;font-size:14px;cursor:pointer}.chips button:hover{background:var(--lime)}
+#karar{font:700 24px/1.2 "Inter Tight",Inter,sans-serif;margin:22px 0 10px;min-height:29px}
+.o{display:grid;grid-template-columns:78px 1fr 48px;gap:10px;align-items:center;font-size:15px;margin:7px 0}
+.o i{display:block;height:14px;border-radius:0 4px 4px 0;background:#9db5ae;transition:width .2s}.o.ilk i{background:#00705f}.o.ilk{font-weight:600}.o span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<header class="hero band"><div class="in two" style="align-items:center">
+<div><h1>Destek kaydını yaz, hangi ekibe gideceğini gör</h1>
+<p>BT destek kayıtlarını SQL ile raporlayan, yapay zeka ile sınıflandıran örnek proje. Bu sayfadaki model tarayıcında çalışıyor; yazdığın metin hiçbir yere gönderilmez.</p>
+<p><a href="https://github.com/simgetasdemir/itsm-sql-ai">Kaynak kod GitHub'da</a></p>
+<p><small>Simge Taşdemir Konuk. Claude ile birlikte geliştirildi. Tüm kayıtlar sentetiktir.</small></p></div>
+<div class="demo"><label for="metin">Destek talebi</label><input id="metin" value="VPN'e bağlanamıyorum" maxlength="200" autocomplete="off">
+<div class="chips" id="ornek"></div><div id="karar" role="status">Model yükleniyor…</div><div id="olasilik"></div></div>
+</div></header>
+
+<main><section class="band"><div class="in">
+<h2>Model, basit kuraldan daha iyi ama tek başına karar verecek kadar değil</h2>
+<style>.k{display:grid;grid-template-columns:minmax(110px,220px) 1fr 56px;gap:14px;align-items:center;margin:14px 0}.k i{display:block;height:22px;border-radius:0 4px 4px 0;background:var(--soft)}.k.a i{background:var(--bar)}.k.h i{background:var(--hot)}.k b{font-size:20px;text-align:right}@media(max-width:600px){.k{grid-template-columns:1fr 56px;gap:2px 14px}.k span{grid-column:1/-1}}</style>
+<div style="margin:26px 0"><div class="k"><span>Anahtar kelime kuralı</span><i style="width:63%"></i><b>%63</b></div><div class="k a"><span>Eğitilen model</span><i style="width:74%"></i><b>%74</b></div></div>
+<div class="two"><p>Doğruluk, modelin hiç görmediği cümlelerle ölçüldü. Aynı cümleler hem eğitimde hem testte olsaydı skor yapay biçimde yükselirdi.</p>
+<p>Eğitim verisi 150 cümle. Dört kayıttan yaklaşık biri yanlış ekibe gideceği için model öneri göstermeli, kararı insan vermeli.</p></div>
+</div></section>
+
+<style>.sorun{border-top:1px solid var(--line)}.g{margin:0}.g svg{display:block;width:100%;height:210px;margin-top:10px}.g text{fill:var(--soft);font-size:13px}.g .v{fill:var(--ink);font-weight:600}#ipucu{min-height:24px}</style>
+<section class="band sorun"><div class="in">
+<h2>SQL, iki sistemde tekrarlayan sorunu yakaladı</h2>
+<p>Bir sistem kendi haftalık ortalamasının en az üç katı kayıt üretirse, olaylar tek tek kapatılmaz; kök neden aranır.</p>
+<div class="two" id="grafik"></div><p id="ipucu" class="soft"><small>Haftalık kayıt sayısı, Ocak–Haziran 2026. Ayrıntı için bir sütunun üzerine gel ya da dokun.</small></p>
+<p class="soft"><small>Bu iki sorun veriye bilerek yerleştirildi. Sorgu SW-KAT2'yi de işaretledi; o bir tesadüf. Liste kesin hüküm değil, incelenecek adaylardır.</small></p>
+</div></section>
+
+<section class="band sorun"><div class="in"><h2>En yavaş tedarikçi, kayıtların üçte birinde süreyi aşıyor</h2>
+<p>Hedef süresinde çözülen kayıtların oranı:</p>
+<div class="k a"><span>Tedarikçi A</span><i style="width:89.7%"></i><b>%90</b></div><div class="k a"><span>Tedarikçi B</span><i style="width:81.5%"></i><b>%82</b></div><div class="k h"><span>Tedarikçi C</span><i style="width:68.1%"></i><b>%68</b></div>
+<p class="soft"><small>Süresi dolmuş açık kayıtlar da ihlal sayılır. Süreler takvim saatiyle hesaplanır.</small></p></div></section>
+
+<style>.sor{background:light-dark(#e6f5c8,#12352d)}.adim{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px}.adim li{border-top:3px solid var(--ink);padding-top:12px}.adim p{margin:6px 0}</style>
+<section class="band sor"><div class="in"><h2>SQL bilmeyen biri de soru sorabilsin</h2>
+<p>“En çok hangi tedarikçi süreyi aşıyor?” sorusunu Claude bir SQL sorgusuna çevirir. Üretilen sorguya güvenilmez, üç engelden geçer:</p>
+<ol class="adim"><li><h3>Salt okunur bağlantı</h3><p>Veritabanı yazmaya kapalı açılır.</p></li><li><h3>İzin listesi</h3><p>Yalnızca okuma işlemleri çalışır; silme ve değiştirme reddedilir.</p></li><li><h3>Süre ve satır sınırı</h3><p>Uzun sorgu yarıda kesilir, en fazla 50 satır döner.</p></li></ol>
+<p><small>Bu bölüm API anahtarı gerektirdiği için sayfada çalışmaz. Engeller test edildi; Claude'un yazdığı SQL'in doğruluğu henüz ölçülmedi.</small></p></div></section>
+
+<style>.sek{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.sek button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer}.sek [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+pre{margin:0;padding:18px;border-radius:10px;background:#07231e;color:#e9f2ee;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--soft);font-weight:600}</style>
+<section class="band"><div class="in"><h2>Beş sorgu ve sonuçları</h2><div class="sek" id="sek"></div>
+<div class="scroll" id="tablo" tabindex="0" role="region" aria-label="Sorgu sonucu"></div><h3 style="margin:28px 0 12px">Sorgunun kendisi</h3><pre tabindex="0"><code id="sql"></code></pre></div></section></main>
+
+<footer class="hero band"><div class="in"><p style="margin:0">Python, SQLite, scikit-learn ve Claude API. <a href="https://github.com/simgetasdemir/itsm-sql-ai">github.com/simgetasdemir/itsm-sql-ai</a></p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+let M=null;
+// Python'daki TF-IDF (char_wb, 3-5) + lojistik regresyonun birebir karşılığı
+function tahmin(m){
+  const s={};
+  for(const k of m.replace(/I/g,'ı').replace(/İ/g,'i').toLowerCase().split(/\s+/).filter(Boolean)){
+    const w=[...' '+k+' '];
+    for(let n=3;n<=5;n++){
+      const son=Math.max(0,w.length-n);
+      for(let i=0;i<=son;i++){const g=w.slice(i,i+n).join('');s[g]=(s[g]||0)+1}
+      if(!son)break;
+    }
+  }
+  const x=[];let kare=0;
+  for(const g in s)if(Object.hasOwn(M.agirlik,g)){const a=M.agirlik[g],d=(1+Math.log(s[g]))*a[0];x.push([a,d]);kare+=d*d}
+  if(!x.length)return null;
+  const z=M.sabit.map((b,j)=>b+x.reduce((t,[a,d])=>t+a[j+1]*d/Math.sqrt(kare),0)),e=z.map(Math.exp),t=e.reduce((a,b)=>a+b);
+  return e.map(v=>v/t);
+}
+window.tahmin=tahmin;
+function goster(){
+  if(!M)return;
+  const p=tahmin($('metin').value);$('olasilik').replaceChildren();
+  if(!p){$('karar').textContent='Bu metinde tanıdığım bir şey yok';return}
+  const s=p.map((v,i)=>[v,M.siniflar[i]]).sort((a,b)=>b[0]-a[0]);
+  $('karar').textContent=s[0][0]<.4?'Emin değil, en yakını: '+s[0][1]:s[0][1]+' ekibine';
+  s.forEach(([v,k],i)=>{const o=el('div',null,'o'+(i?'':' ilk')),b=el('div'),c=el('i');c.style.width=v*100+'%';b.append(c);o.append(el('span',k),b,el('span','%'+Math.round(v*100)));$('olasilik').append(o)});
+}
+$('metin').addEventListener('input',goster);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({m:$('metin').value}));hot?.ready?.(d=>{if(d?.m){$('metin').value=d.m;goster()}});
+for(const t of ['Yazıcı kağıt sıkıştırdı','Faturayı SAP\'ye kaydedemiyorum','Şifremi unuttum','Sunucunun diski doldu']){const b=el('button',t);b.type='button';b.onclick=()=>{$('metin').value=t;goster()};$('ornek').append(b)}
+fetch('model.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{M=d;goster()}).catch(()=>{$('karar').textContent='Model yüklenemedi. Sayfayı yenile.'});
+
+const N='http://www.w3.org/2000/svg',sv=(t,a,x)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const gun=i=>new Date(2026,0,1+i*7).toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
+function ciz(svg,ad,d){
+  const W=svg.clientWidth,H=210,alt=H-26,en=Math.max(...d),ort=d.reduce((a,b)=>a+b)/d.length,w=W/d.length,y=v=>alt-v/20*(alt-24);
+  svg.replaceChildren();
+  d.forEach((v,i)=>{const sicak=v===en,h=alt-y(v);
+    svg.append(sv('rect',{x:i*w+1,y:y(v),width:Math.max(2,w-2),height:h,rx:Math.min(3,h/2),style:'fill:var(--'+(sicak?'hot':'bar')+')'}));
+    if(sicak)svg.append(sv('text',{x:i*w+w/2,y:y(v)-7,'text-anchor':'middle',class:'v'},v));
+    const t=sv('rect',{x:i*w,y:0,width:w,height:alt,fill:'transparent'});
+    t.onpointerenter=t.onclick=()=>{$('ipucu').textContent=`${ad}, ${gun(i)} haftası: ${v} kayıt (haftalık ortalama ${ort.toLocaleString('tr-TR',{maximumFractionDigits:1})})`};svg.append(t)});
+  svg.append(sv('line',{x1:0,x2:W,y1:alt,y2:alt,style:'stroke:var(--line)'}));
+  ['Oca','Şub','Mar','Nis','May','Haz'].forEach((a,i)=>svg.append(sv('text',{x:(new Date(2026,i,1)-new Date(2026,0,1))/6048e5*w,y:H-7},a)));
+}
+fetch('rapor.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(R=>{
+  const alt={'SAP-PRD':'E-fatura kuyruğu, nisan','YEDEK-01':'Başarısız gece yedeği, mayıs'};
+  for(const ad in R.hafta){const f=el('figure',null,'g'),s=sv('svg',{role:'img','aria-label':`${ad}: haftalık kayıt, en yüksek ${Math.max(...R.hafta[ad])}`});f.append(el('h3',ad),el('div',alt[ad],'soft'),s);$('grafik').append(f);const ro=new ResizeObserver(()=>ciz(s,ad,R.hafta[ad]));ro.observe(s)}
+  const isim=['Tedarikçi SLA','Aylık trend','Medyan çözüm','Problem adayları','Açık kayıtlar'];
+  const sec=i=>{const q=R.sorgular[i],t=el('table'),h=t.createTHead().insertRow(),b=t.createTBody();q.b.forEach(x=>h.append(el('th',x)));q.r.forEach(r=>{const s=b.insertRow();r.forEach(x=>s.append(el('td',x==null?'–':typeof x==='number'?x.toLocaleString('tr-TR'):x)))});$('tablo').replaceChildren(t);$('sql').textContent=q.sql;[...$('sek').children].forEach((x,j)=>x.setAttribute('aria-pressed',i===j))};
+  isim.forEach((x,i)=>{const b=el('button',x);b.type='button';b.onclick=()=>sec(i);$('sek').append(b)});sec(0);
+}).catch(()=>{$('ipucu').textContent='Rapor verisi yüklenemedi. Sayfayı yenile.'});
+}
+</script></body></html>
